@@ -24,6 +24,25 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --max-width: 1040px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --ground: #0d0f13;
+  --raised: #161920;
+  --ink: #f3f4f6;
+  --muted: #9ca3af;
+  --rule: #252932;
+  --chip: #1e222b;
+  --chip-hover: #272c38;
+  --pass: #2ead33;
+  --pass-ink: #041a07;
+  --pass-text: #4ade80;
+  --pass-soft: rgba(46, 173, 51, 0.14);
+  --mask: #e05252;
+  --close: #08090c;
+  --close-ink: #eceef1;
+  color-scheme: dark;
 }
 
 /* Reset & Base */
@@ -79,9 +98,11 @@ button {
   top: 0;
   z-index: 40;
   border-bottom: 1px solid var(--rule);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--ground);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .header-inner {
@@ -108,8 +129,8 @@ button {
 }
 
 .header-avatar {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--pass);
   color: var(--pass-ink);
@@ -118,6 +139,17 @@ button {
   justify-content: center;
   font-weight: 800;
   font-size: 0.82rem;
+  overflow: hidden;
+  border: 1.5px solid var(--pass);
+  flex-shrink: 0;
+}
+
+.header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
 }
 
 .header-nav {
@@ -158,6 +190,25 @@ button {
   padding: 4px 10px;
   border-radius: 9999px;
   border: 1px solid rgba(46, 173, 51, 0.3);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--chip);
+  border-color: var(--muted);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -240,14 +291,99 @@ button {
   }
 }
 
+.hero-top {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .hero-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+.hero-top-text {
+  flex: 1;
+  min-width: 0;
+}
+
 .hero-name {
   font-weight: 800;
   text-transform: uppercase;
   color: var(--ink);
   line-height: 0.92;
   letter-spacing: -0.04em;
-  font-size: clamp(2.8rem, 7.5vw, 6.2rem);
-  margin-bottom: 24px;
+  font-size: clamp(2.8rem, 7.2vw, 5.6rem);
+  margin-bottom: 20px;
+}
+
+.hero-photo-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 148px;
+  height: 178px;
+  border-radius: 20px;
+  padding: 4px;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+[data-theme="dark"] .hero-photo-wrap {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 768px) {
+  .hero-photo-wrap {
+    width: 185px;
+    height: 222px;
+  }
+}
+
+.hero-photo-wrap:hover {
+  transform: translateY(-3px);
+  border-color: var(--pass);
+}
+
+.hero-photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #23262d;
+}
+
+.hero-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.hero-photo-badge {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--pass);
+  color: var(--pass-ink);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .hero-grid {
@@ -264,7 +400,7 @@ button {
 
 .hero-lead {
   max-width: 42ch;
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
   line-height: 1.35;
   color: var(--ink);
 }
@@ -313,7 +449,7 @@ button {
 
 .btn-pill-outline:hover {
   background: var(--raised);
-  border-color: #d1d5db;
+  border-color: var(--muted);
   transform: translateY(-1px);
 }
 
@@ -880,11 +1016,11 @@ button {
   bottom: 24px;
   right: 24px;
   background: var(--ink);
-  color: #ffffff;
+  color: var(--ground);
   padding: 12px 20px;
   border-radius: 9999px;
   font-size: 0.9rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   display: flex;
   align-items: center;
   gap: 8px;

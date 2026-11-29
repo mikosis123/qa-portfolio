@@ -18,7 +18,9 @@
   <header class="header">
     <div class="max-w-report header-inner">
       <a href="#hero" class="header-brand">
-        <span class="header-avatar">M</span>
+        <span class="header-avatar">
+          <img src="images/profile.jpg" alt="Mikiyas Sisay">
+        </span>
         <span>Mikiyas Sisay</span>
       </a>
 
@@ -35,6 +37,10 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           10 passed
         </span>
+
+        <button type="button" class="theme-toggle-btn" id="themeToggle" title="Toggle Black / White Theme" aria-label="Toggle Light and Dark Theme">
+          <span id="themeIcon" style="display:flex;align-items:center;justify-content:center;"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -60,14 +66,27 @@
          Hero Section
          ======================================================================== -->
     <div class="max-w-report hero-wrap" id="hero">
-      <h1 class="hero-name">Mikiyas Sisay</h1>
-
-      <div class="hero-grid">
-        <div>
+      <div class="hero-top">
+        <div class="hero-top-text">
+          <h1 class="hero-name">Mikiyas Sisay</h1>
           <p class="hero-lead">
             QA &amp; Automation Tester. I build <span class="highlight">Playwright</span> test automation, perform thorough manual testing, and safeguard software quality.
           </p>
+        </div>
 
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-inner">
+            <img src="images/profile.jpg" alt="Mikiyas Sisay - QA Automation & Manual Tester">
+          </div>
+          <span class="hero-photo-badge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Playwright QA
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
           <div class="hero-ctas">
             <button type="button" class="btn-pill btn-pill-pass btn-email-action">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
