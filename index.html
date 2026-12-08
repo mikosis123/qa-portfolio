@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mikiyas Sisay · QA &amp; Automation Tester (Playwright &amp; Manual)</title>
   <meta name="description" content="Mikiyas Sisay, QA & Automation Tester. Specializing in Playwright test automation, manual testing, 1+ year at Perago Systems, 2.5 years technical procurement system support, and frontend background.">
+  <meta name="theme-color" content="#2ead33">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mikiyas Sisay · QA &amp; Automation Tester">
+  <meta property="og:description" content="Playwright E2E automation, manual QA and 130+ Jira defects logged. Portfolio styled as a Playwright test report.">
+  <meta property="og:image" content="images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232ead33'/%3E%3Cpolyline points='9 16.5 14 21 23 11' fill='none' stroke='%2306210a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    /* Apply theme before paint to avoid a light flash in dark mode */
+    (function () {
+      var t = localStorage.getItem('theme') ||
+        (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +39,8 @@
         <span>Mikiyas Sisay</span>
       </a>
 
-      <nav class="header-nav" aria-label="Main Navigation">
+      <nav class="header-nav" id="headerNav" aria-label="Main Navigation">
+        <a href="#timeline">Timeline</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
@@ -35,31 +51,38 @@
       <div class="header-actions">
         <span class="badge-passed-pill">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          10 passed
+          <span data-total-passed>10</span>&nbsp;passed
         </span>
 
         <button type="button" class="theme-toggle-btn" id="themeToggle" title="Toggle Black / White Theme" aria-label="Toggle Light and Dark Theme">
           <span id="themeIcon" style="display:flex;align-items:center;justify-content:center;"></span>
         </button>
+
+        <button type="button" class="theme-toggle-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="headerNav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   </header>
 
   <main id="main-content" style="flex: 1;">
     <!-- ========================================================================
          Playwright Report Run Summary Bar
          ======================================================================== -->
-    <section aria-label="Run summary" class="run-summary">
+    <section aria-label="Run summary" class="run-summary" id="runSummary">
       <div class="max-w-report summary-inner">
         <span class="summary-status">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          10 passed
+          <span class="summary-spinner" aria-hidden="true"></span>
+          <svg class="summary-check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="runPassed" data-total-passed>10</span>&nbsp;passed
         </span>
         <span class="summary-meta">0 failed</span>
         <span class="summary-meta">0 flaky</span>
+        <span class="summary-meta summary-duration" id="runDuration">(1.8s)</span>
         <span class="summary-spec-file">tests/mikiyas-sisay.spec.ts</span>
       </div>
-      <span aria-hidden="true" class="summary-line"></span>
+      <span aria-hidden="true" class="summary-line"><span class="summary-line-fill" id="runProgress"></span></span>
     </section>
 
     <!-- ========================================================================
@@ -68,9 +91,17 @@
     <div class="max-w-report hero-wrap" id="hero">
       <div class="hero-top">
         <div class="hero-top-text">
+          <span class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Open to QA / SDET roles &bull; Remote or relocation
+          </span>
           <h1 class="hero-name">Mikiyas Sisay</h1>
           <p class="hero-lead">
             QA &amp; Automation Tester. I build <span class="highlight">Playwright</span> test automation, perform thorough manual testing, and safeguard software quality.
+          </p>
+          <p class="hero-terminal" aria-label="npx playwright test">
+            <span class="term-prompt">$</span>
+            <span id="typedCommand">npx playwright test</span><span class="term-caret" aria-hidden="true"></span>
           </p>
         </div>
 
@@ -122,6 +153,64 @@
     </div>
 
     <!-- ========================================================================
+         Key Metrics (count-up on scroll)
+         ======================================================================== -->
+    <section class="max-w-report metrics-section" aria-label="Key metrics">
+      <div class="metrics-grid">
+        <div class="metric-card reveal">
+          <span class="metric-value"><span data-count="90">90</span>+</span>
+          <span class="metric-label">Automated E2E tests</span>
+          <span class="metric-sub">Playwright &bull; TypeScript</span>
+        </div>
+        <div class="metric-card reveal">
+          <span class="metric-value"><span data-count="130">130</span>+</span>
+          <span class="metric-label">Defects logged in Jira</span>
+          <span class="metric-sub">with repro steps &amp; traces</span>
+        </div>
+        <div class="metric-card reveal">
+          <span class="metric-value"><span data-count="40">40</span>%</span>
+          <span class="metric-label">Faster regression cycle</span>
+          <span class="metric-sub">automated smoke runs</span>
+        </div>
+        <div class="metric-card reveal">
+          <span class="metric-value"><span data-count="3">3</span></span>
+          <span class="metric-label">Browser engines covered</span>
+          <span class="metric-sub">Chromium &bull; Firefox &bull; WebKit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         Career Trace Timeline (Playwright Trace Viewer style)
+         ======================================================================== -->
+    <section class="max-w-report timeline-section reveal" id="timeline" aria-labelledby="timelineTitle">
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <h2 class="timeline-title" id="timelineTitle">Career trace</h2>
+          <span class="suite-file">trace.zip &bull; <span id="careerYears">4.5</span> yrs recorded</span>
+        </div>
+
+        <div class="timeline-track" role="list">
+          <button type="button" class="timeline-seg seg-intern" role="listitem" data-start="2022-06" data-end="2023-04" data-target="exp-teraki">
+            <span class="seg-label">Frontend Intern</span>
+            <span class="seg-org">TerakiApp</span>
+          </button>
+          <button type="button" class="timeline-seg seg-support" role="listitem" data-start="2023-05" data-end="2025-10" data-target="exp-procurement">
+            <span class="seg-label">Technical Support</span>
+            <span class="seg-org">Procurement Systems</span>
+          </button>
+          <button type="button" class="timeline-seg seg-qa" role="listitem" data-start="2025-11" data-end="present" data-target="exp-perago">
+            <span class="seg-label">QA &amp; Automation</span>
+            <span class="seg-org">Perago Systems</span>
+          </button>
+        </div>
+
+        <div class="timeline-axis" id="timelineAxis" aria-hidden="true"></div>
+        <p class="timeline-hint">Click a segment to open its trace &darr;</p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
          Filter Bar (Playwright Test Report Style)
          ======================================================================== -->
     <div class="max-w-report filter-section">
@@ -144,9 +233,13 @@
           </button>
         </div>
 
-        <div class="filter-input-wrap">
-          <svg class="filter-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="filterInput" class="filter-input" placeholder="Filter tests...">
+        <div class="filter-right">
+          <button type="button" class="expand-all-btn" id="expandAll" aria-pressed="false">Expand all</button>
+          <div class="filter-input-wrap">
+            <svg class="filter-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="filterInput" class="filter-input" placeholder="Filter tests..." aria-label="Filter tests">
+            <kbd class="filter-kbd" aria-hidden="true">/</kbd>
+          </div>
         </div>
       </div>
     </div>
@@ -168,7 +261,7 @@
 
         <ul class="test-list">
           <!-- Role 1: Perago Systems (Expanded by default) -->
-          <li class="test-item expanded" data-category="experience">
+          <li class="test-item expanded" data-category="experience" id="exp-perago">
             <button type="button" class="test-button" aria-expanded="true">
               <span class="tick-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
@@ -230,7 +323,7 @@
           </li>
 
           <!-- Role 2: Technical Support in Procurement System -->
-          <li class="test-item" data-category="experience">
+          <li class="test-item" data-category="experience" id="exp-procurement">
             <button type="button" class="test-button" aria-expanded="false">
               <span class="tick-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
@@ -283,7 +376,7 @@
           </li>
 
           <!-- Role 3: Frontend Developer Intern -->
-          <li class="test-item" data-category="experience">
+          <li class="test-item" data-category="experience" id="exp-teraki">
             <button type="button" class="test-button" aria-expanded="false">
               <span class="tick-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
@@ -422,6 +515,40 @@
                       </div>
                     </div>
                   </div>
+                </div>
+
+                <!-- Code sample window -->
+                <div class="code-window">
+                  <div class="code-window-bar">
+                    <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="code-filename">tests/checkout.spec.ts &mdash; sample pattern</span>
+                    <button type="button" class="code-copy-btn" data-copy-target="codeCheckout">Copy</button>
+                  </div>
+<pre class="code-body"><code id="codeCheckout"><span class="tk-kw">import</span> { test, expect } <span class="tk-kw">from</span> <span class="tk-str">'@playwright/test'</span>;
+<span class="tk-kw">import</span> { CartPage, CheckoutPage } <span class="tk-kw">from</span> <span class="tk-str">'../pages'</span>;
+
+test.describe(<span class="tk-str">'checkout'</span>, () =&gt; {
+  test(<span class="tk-str">'applies discount and completes order'</span>, <span class="tk-kw">async</span> ({ page }) =&gt; {
+    <span class="tk-cm">// Stub the payment gateway so the test never flakes on 3rd-party latency</span>
+    <span class="tk-kw">await</span> page.route(<span class="tk-str">'**/api/payments'</span>, r =&gt;
+      r.fulfill({ status: <span class="tk-num">200</span>, json: { status: <span class="tk-str">'approved'</span> } }));
+
+    <span class="tk-kw">const</span> cart = <span class="tk-kw">new</span> <span class="tk-fn">CartPage</span>(page);
+    <span class="tk-kw">const</span> checkout = <span class="tk-kw">new</span> <span class="tk-fn">CheckoutPage</span>(page);
+
+    <span class="tk-kw">await</span> test.step(<span class="tk-str">'add product and apply code'</span>, <span class="tk-kw">async</span> () =&gt; {
+      <span class="tk-kw">await</span> cart.<span class="tk-fn">addProduct</span>(<span class="tk-str">'Wireless Mouse'</span>);
+      <span class="tk-kw">await</span> cart.<span class="tk-fn">applyDiscount</span>(<span class="tk-str">'SAVE10'</span>);
+      <span class="tk-kw">await</span> <span class="tk-fn">expect</span>(cart.total).<span class="tk-fn">toHaveText</span>(<span class="tk-str">'$27.00'</span>);
+    });
+
+    <span class="tk-kw">await</span> test.step(<span class="tk-str">'place order'</span>, <span class="tk-kw">async</span> () =&gt; {
+      <span class="tk-kw">await</span> checkout.<span class="tk-fn">submit</span>();
+      <span class="tk-kw">await</span> <span class="tk-fn">expect</span>(page.<span class="tk-fn">getByRole</span>(<span class="tk-str">'heading'</span>, { name: <span class="tk-str">'Order confirmed'</span> }))
+        .<span class="tk-fn">toBeVisible</span>();
+    });
+  });
+});</code></pre>
                 </div>
               </div>
             </div>
@@ -771,6 +898,7 @@
                   <span class="test-name">Playwright Test Automation &amp; Quality Engineering Certification</span>
                   <span class="tags-wrap">
                     <span class="tag-badge tag-primary">@playwright-certified</span>
+                    <span class="tag-badge tag-primary">@istqb-ctfl</span>
                     <span class="tag-badge">@automation</span>
                     <span class="tag-badge">@continuous-learning</span>
                   </span>
@@ -800,6 +928,10 @@
                   </li>
                   <li class="step-item">
                     <span class="step-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    <span class="step-text"><span class="step-label">test.step</span>ISTQB Certified Tester Foundation Level (CTFL)</span>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
                     <span class="step-text"><span class="step-label">test.step</span>Agile Quality Assurance, Test Strategy &amp; Defect Lifecycle Standards</span>
                   </li>
                   <li class="step-item">
@@ -811,6 +943,47 @@
             </div>
           </li>
         </ul>
+      </section>
+
+      <p class="no-results" id="noResults" hidden>
+        <span class="no-results-code">0 tests matched</span>
+        No results for that filter. <button type="button" class="link-btn" id="clearFilters">Clear filters</button>
+      </p>
+
+      <!-- ====================================================================
+           Environment (tech stack) — mirrors the Playwright report metadata block
+           ==================================================================== -->
+      <section class="spec-suite env-suite reveal" aria-labelledby="envTitle">
+        <h2 class="suite-header">
+          <span class="suite-title" id="envTitle">Environment</span>
+          <span class="suite-file">playwright.config.ts</span>
+        </h2>
+        <dl class="env-grid">
+          <div class="env-row">
+            <dt>automation</dt>
+            <dd><span class="env-chip env-chip-strong">Playwright</span><span class="env-chip">TypeScript</span><span class="env-chip">JavaScript</span><span class="env-chip">Page Object Model</span><span class="env-chip">Trace Viewer</span><span class="env-chip">Network mocking</span></dd>
+          </div>
+          <div class="env-row">
+            <dt>browsers</dt>
+            <dd><span class="env-chip">Chromium</span><span class="env-chip">Firefox</span><span class="env-chip">WebKit</span><span class="env-chip">Mobile viewports</span></dd>
+          </div>
+          <div class="env-row">
+            <dt>api</dt>
+            <dd><span class="env-chip">Playwright request</span><span class="env-chip">Postman</span><span class="env-chip">REST</span><span class="env-chip">JSON schema</span></dd>
+          </div>
+          <div class="env-row">
+            <dt>manual-qa</dt>
+            <dd><span class="env-chip">Exploratory</span><span class="env-chip">Smoke &amp; regression</span><span class="env-chip">Test case design</span><span class="env-chip">RCA</span><span class="env-chip">ISTQB CTFL</span></dd>
+          </div>
+          <div class="env-row">
+            <dt>workflow</dt>
+            <dd><span class="env-chip env-chip-strong">Jira</span><span class="env-chip">Git &amp; GitHub</span><span class="env-chip">GitHub Actions</span><span class="env-chip">Agile / Scrum</span><span class="env-chip">Chrome DevTools</span></dd>
+          </div>
+          <div class="env-row">
+            <dt>frontend</dt>
+            <dd><span class="env-chip">HTML5</span><span class="env-chip">CSS3</span><span class="env-chip">React</span><span class="env-chip">Next.js</span><span class="env-chip">DOM</span></dd>
+          </div>
+        </dl>
       </section>
 
     </div>
