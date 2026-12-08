@@ -54,6 +54,11 @@
           <span data-total-passed>10</span>&nbsp;passed
         </span>
 
+        <button type="button" class="cmdk-trigger" id="cmdkOpen" aria-label="Open command palette" aria-haspopup="dialog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <kbd id="cmdkKbd">Ctrl K</kbd>
+        </button>
+
         <button type="button" class="theme-toggle-btn" id="themeToggle" title="Toggle Black / White Theme" aria-label="Toggle Light and Dark Theme">
           <span id="themeIcon" style="display:flex;align-items:center;justify-content:center;"></span>
         </button>
@@ -80,6 +85,10 @@
         <span class="summary-meta">0 failed</span>
         <span class="summary-meta">0 flaky</span>
         <span class="summary-meta summary-duration" id="runDuration">(1.8s)</span>
+        <button type="button" class="run-demo-btn" id="runDemo" title="Watch a Playwright-style test drive this page">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Run live test
+        </button>
         <span class="summary-spec-file">tests/mikiyas-sisay.spec.ts</span>
       </div>
       <span aria-hidden="true" class="summary-line"><span class="summary-line-fill" id="runProgress"></span></span>
@@ -89,13 +98,15 @@
          Hero Section
          ======================================================================== -->
     <div class="max-w-report hero-wrap" id="hero">
+      <div class="hero-dots" aria-hidden="true"></div>
+      <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="hero-top">
         <div class="hero-top-text">
           <span class="availability-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
             Open to QA / SDET roles &bull; Remote or relocation
           </span>
-          <h1 class="hero-name">Mikiyas Sisay</h1>
+          <h1 class="hero-name" id="heroName" aria-label="Mikiyas Sisay">Mikiyas Sisay</h1>
           <p class="hero-lead">
             QA &amp; Automation Tester. I build <span class="highlight">Playwright</span> test automation, perform thorough manual testing, and safeguard software quality.
           </p>
@@ -178,6 +189,18 @@
           <span class="metric-sub">Chromium &bull; Firefox &bull; WebKit</span>
         </div>
       </div>
+    </section>
+
+    <!-- ========================================================================
+         Tools marquee (paused on hover; static wrap under reduced motion)
+         ======================================================================== -->
+    <section class="marquee" aria-label="Tools I work with">
+      <ul class="marquee-track">
+        <li>Playwright</li><li>TypeScript</li><li>JavaScript</li><li>Page Object Model</li>
+        <li>Trace Viewer</li><li>Jira</li><li>Postman</li><li>GitHub Actions</li>
+        <li>Chromium</li><li>Firefox</li><li>WebKit</li><li>Chrome DevTools</li>
+        <li>Git</li><li>React</li><li>Next.js</li><li>ISTQB CTFL</li>
+      </ul>
     </section>
 
     <!-- ========================================================================
@@ -639,7 +662,7 @@ test.describe(<span class="tk-str">'checkout'</span>, () =&gt; {
                 <span class="test-title-line">
                   <span class="test-name">Cross-Browser &amp; Visual UI Snapshot Testing</span>
                   <span class="tags-wrap">
-                    <span class="tag-badge tag-primary">@visual</span>
+                    <span class="tag-badge tag-primary" data-bug="color">@visual</span>
                     <span class="tag-badge">@cross-browser</span>
                     <span class="tag-badge">@chromium</span>
                     <span class="tag-badge">@webkit</span>
@@ -718,7 +741,7 @@ test.describe(<span class="tk-str">'checkout'</span>, () =&gt; {
           <!-- Skill 1 -->
           <li class="test-item" data-category="skills">
             <button type="button" class="test-button" aria-expanded="false">
-              <span class="tick-icon">
+              <span class="tick-icon" data-bug="icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
 
@@ -976,7 +999,7 @@ test.describe(<span class="tk-str">'checkout'</span>, () =&gt; {
             <dd><span class="env-chip">Exploratory</span><span class="env-chip">Smoke &amp; regression</span><span class="env-chip">Test case design</span><span class="env-chip">RCA</span><span class="env-chip">ISTQB CTFL</span></dd>
           </div>
           <div class="env-row">
-            <dt>workflow</dt>
+            <dt><span data-bug="typo" data-fix="workflow">worklfow</span></dt>
             <dd><span class="env-chip env-chip-strong">Jira</span><span class="env-chip">Git &amp; GitHub</span><span class="env-chip">GitHub Actions</span><span class="env-chip">Agile / Scrum</span><span class="env-chip">Chrome DevTools</span></dd>
           </div>
           <div class="env-row">
@@ -1031,17 +1054,86 @@ test.describe(<span class="tk-str">'checkout'</span>, () =&gt; {
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 Mikiyas Sisay &bull; QA &amp; Automation Tester</div>
+        <div>&copy; <span data-bug="date" data-fix="2026">2062</span> Mikiyas Sisay &bull; QA &amp; Automation Tester</div>
         <div class="footer-bottom-links">
           <a href="#hero">Back to top</a>
           <a href="cv.html" target="_blank">Printable CV</a>
           <a href="https://github.com/mikosis123" target="_blank">GitHub</a>
           <a href="https://www.linkedin.com/in/mikiyas-sisay/" target="_blank">LinkedIn</a>
           <a href="https://t.me/Mikiyas_sisay" target="_blank">Telegram</a>
+          <a href="#changelog" data-bug="link" class="bug-dead-link">Changelog<sup>404</sup></a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- ========================================================================
+       Live test demo: trace panel, ghost cursor, locator highlight
+       ======================================================================== -->
+  <aside class="trace-panel" id="tracePanel" aria-label="Live test trace" aria-hidden="true">
+    <div class="tp-head">
+      <div class="tp-title">
+        <span class="tp-label">Trace</span>
+        <span class="tp-file">portfolio.spec.ts</span>
+      </div>
+      <span class="tp-status" id="tpStatus">idle</span>
+      <button type="button" class="tp-btn" id="tpStop">Stop <kbd>Esc</kbd></button>
+    </div>
+    <ol class="tp-log" id="tpLog" role="log"></ol>
+    <div class="tp-foot">
+      <span class="tp-summary" id="tpSummary"></span>
+      <button type="button" class="tp-btn tp-btn-primary" id="tpRerun" hidden>Run again</button>
+    </div>
+    <p class="sr-only" id="tpLive" aria-live="polite"></p>
+  </aside>
+
+  <div class="pw-highlight" id="pwHighlight" aria-hidden="true"><span class="pw-highlight-label" id="pwHighlightLabel"></span></div>
+  <div class="ghost-cursor" id="ghostCursor" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2.5 19.5 13l-7 1.2-3.6 6.3L4 2.5Z" fill="#fff" stroke="#0d0f13" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span class="ghost-tag">pw</span>
+  </div>
+
+  <!-- ========================================================================
+       Command palette (Ctrl/Cmd + K)
+       ======================================================================== -->
+  <dialog class="cmdk" id="cmdk" aria-label="Command palette">
+    <div class="cmdk-box">
+      <div class="cmdk-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Type a command or search…" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list">
+        <kbd class="cmdk-esc">esc</kbd>
+      </div>
+      <ul class="cmdk-list" id="cmdkList" role="listbox" aria-label="Commands"></ul>
+      <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
+       Bug hunt: hint chip / counter, hints popover, win dialog
+       ======================================================================== -->
+  <div class="bug-hunt" id="bugHunt">
+    <div class="bug-pop" id="bugPop" hidden>
+      <p class="bug-pop-title">5 bugs are hiding in plain sight</p>
+      <ul class="bug-pop-list" id="bugPopList"></ul>
+      <p class="bug-pop-note">Click (or Tab + Enter) on anything that looks off.</p>
+    </div>
+    <button type="button" class="bug-chip" id="bugChip" aria-expanded="false" aria-controls="bugPop">
+      <span aria-hidden="true">🐞</span>
+      <span id="bugChipText" aria-live="polite">Can you find the 5 bugs?</span>
+    </button>
+    <button type="button" class="bug-chip-close" id="bugChipClose" aria-label="Hide bug hunt">&times;</button>
+  </div>
+
+  <dialog class="bug-win" id="bugWin" aria-labelledby="bugWinTitle">
+    <div class="bug-win-badge">✓ 5/5 bugs fixed</div>
+    <h2 id="bugWinTitle">You've got a tester's eye.</h2>
+    <p>That's exactly the attention to detail I bring to every release. Let's work together.</p>
+    <div class="bug-win-actions">
+      <a class="btn-pill btn-pill-pass" href="mailto:mikiyassisay009@gmail.com?subject=Let%27s%20work%20together">Email mikiyassisay009@gmail.com</a>
+      <button type="button" class="btn-pill btn-pill-outline" id="bugWinClose">Keep browsing</button>
+    </div>
+  </dialog>
 
   <script src="js/app.js"></script>
 </body>
